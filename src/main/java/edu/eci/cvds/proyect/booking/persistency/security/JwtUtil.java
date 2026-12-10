@@ -1,7 +1,10 @@
 package edu.eci.cvds.proyect.booking.persistency.security;
 
 import java.util.Date;
+import java.util.UUID;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import com.auth0.jwt.JWT;
@@ -12,7 +15,18 @@ import edu.eci.cvds.proyect.booking.persistency.entity.User;
 
 @Component
 public class JwtUtil {
-    private final String SECRET_KEY = "secreto";
+    /** Llave de firma. Se configura con la variable de entorno JWT_SECRET. */
+    private final String SECRET_KEY;
+
+    /** Sin JWT_SECRET se usa una llave aleatoria, valida solo hasta reiniciar (desarrollo y pruebas). */
+    public JwtUtil() {
+        this("");
+    }
+
+    @Autowired
+    public JwtUtil(@Value("${JWT_SECRET:}") String secret) {
+        this.SECRET_KEY = secret.isBlank() ? UUID.randomUUID().toString() + UUID.randomUUID() : secret;
+    }
 
     public String generateToken(User user) {
         return JWT.create()

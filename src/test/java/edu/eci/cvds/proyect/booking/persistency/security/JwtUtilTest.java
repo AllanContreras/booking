@@ -31,7 +31,7 @@ class JwtUtilTest {
     @BeforeEach
     void setUp() {
         MockitoAnnotations.openMocks(this);
-        jwtUtil = new JwtUtil();
+        jwtUtil = new JwtUtil(SECRET_KEY);
 
         // Configurar mock de usuario
         when(mockUser.getEmail()).thenReturn("user@example.com");
